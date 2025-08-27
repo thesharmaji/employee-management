@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employee Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Employee Management System</h1>
+      <p>Effortlessly manage your employee records with ease.</p>
+    </header>
+
+    <section class="form-section">
+      <h2>Add New Employee</h2>
+      <form id="employeeForm" autocomplete="off" novalidate>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter full name" required minlength="3" />
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter email" required />
+
+        <label for="position">Position</label>
+        <input type="text" id="position" name="position" placeholder="Enter position" required minlength="2" />
+
+        <button type="submit" class="btn-submit">Add Employee</button>
+      </form>
+    </section>
+
+    <section class="table-section">
+      <h2>Employee List</h2>
+      <table id="employeeTable" aria-describedby="employeeListDescription">
+        <caption id="employeeListDescription" class="visually-hidden">List of employees with options to delete</caption>
+        <thead>
+          <tr>
+            <th scope="col">Full Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Position</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Employee rows dynamically generated here -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
