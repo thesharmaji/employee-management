@@ -7,19 +7,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const loginError = document.getElementById('loginError');
   const appSection = document.getElementById('appSection');
   const logoutBtn = document.getElementById('logoutBtn');
-
   const employeeForm = document.getElementById('employeeForm');
   const employeeTableBody = document.querySelector('#employeeTable tbody');
 
-  // Demo credentials
+  // DEMO USERS (username: password)
   const USERS = {
-    admin: { password: 'admin123', role: 'Admin' },
+    admin:   { password: 'admin123', role: 'Admin' },
     manager: { password: 'manager123', role: 'Manager' },
-    employee: { password: 'employee123', role: 'Employee' },
+    employee:{ password: 'employee123', role: 'Employee' }
   };
 
   let currentUser = null;
-  let employees = JSON.parse(localStorage.getItem('employees')) || [];
+  let employees = JSON.parse(localStorage.getItem('employees') || '[]');
   let editIndex = null;
 
   function updateUIByRole() {
@@ -31,20 +30,19 @@ document.addEventListener('DOMContentLoaded', () => {
       appSection.classList.remove('hidden');
       clearForm();
       renderEmployees();
-      // Only Admin can add/edit/delete
       employeeForm.style.display = (currentUser.role === 'Admin') ? 'grid' : 'none';
     }
   }
 
-  loginForm.addEventListener('submit', (e) => {
+  loginForm.addEventListener('submit', e => {
     e.preventDefault();
     const username = loginForm.username.value.trim();
     const password = loginForm.password.value.trim();
     if (USERS[username] && USERS[username].password === password) {
       currentUser = { username, role: USERS[username].role };
       loginError.textContent = '';
-      loginForm.reset();
       updateUIByRole();
+      loginForm.reset();
     } else {
       loginError.textContent = 'Invalid username or password.';
     }
@@ -97,14 +95,14 @@ document.addEventListener('DOMContentLoaded', () => {
     employeeForm.querySelector('button[type=submit]').textContent = 'Add Employee';
   }
 
-  employeeForm.addEventListener('submit', (e) => {
+  employeeForm.addEventListener('submit', e => {
     e.preventDefault();
-    const name = employeeForm.name.value.trim();
-    const email = employeeForm.email.value.trim();
-    const position = employeeForm.position.value.trim();
-    const role = employeeForm.role.value;
-    const department = employeeForm.department.value.trim();
-    const salary = employeeForm.salary.value.trim();
+    const name = employeeForm.name.value.trim(),
+          email = employeeForm.email.value.trim(),
+          position = employeeForm.position.value.trim(),
+          role = employeeForm.role.value,
+          department = employeeForm.department.value.trim(),
+          salary = employeeForm.salary.value.trim();
     if (!name || !email || !position || !role || !department || !salary || Number(salary) < 0) {
       alert('Please fill all fields correctly.');
       return;
@@ -119,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderEmployees();
   });
 
-  employeeTableBody.addEventListener('click', (e) => {
+  employeeTableBody.addEventListener('click', e => {
     const btn = e.target;
     if (!btn.classList.contains('action-btn')) return;
     const idx = Number(btn.getAttribute('data-index'));

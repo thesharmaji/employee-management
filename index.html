@@ -8,30 +8,30 @@
 </head>
 <body>
 
-<!-- LOGIN SECTION -->
 <section id="loginSection" class="centered-section">
-  <h1>Login - Employee Management System</h1>
-  <form id="loginForm" autocomplete="off" novalidate>
-    <label for="username">Username</label>
-    <input type="text" id="username" placeholder="Enter username" required />
-    <label for="password">Password</label>
-    <input type="password" id="password" placeholder="Enter password" required />
-    <button type="submit" class="btn-submit">Login</button>
-    <p id="loginError" class="error-message"></p>
-  </form>
-  <p class="info-message">
-    <strong>Demo User Roles and Credentials:</strong><br />
-    - Admin (Full access): <code>username: admin | password: admin123</code><br />
-    - Manager (View-only): <code>username: manager | password: manager123</code><br />
-    - Employee (View-only): <code>username: employee | password: employee123</code><br />
-  </p>
-  <p class="info-message">
-    Admin can add/edit/delete employees. Manager and Employee can only view the list.
-  </p>
+  <div class="login-card">
+    <h1>Employee Management System</h1>
+    <form id="loginForm" autocomplete="off" novalidate>
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter username" required />
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password" required />
+      <button type="submit" class="btn-submit">Login</button>
+      <p id="loginError" class="error-message"></p>
+    </form>
+    <div class="info-message">
+      <strong>Demo Logins:</strong><br>
+      Admin: <code>admin</code> / <code>admin123</code><br>
+      Manager: <code>manager</code> / <code>manager123</code><br>
+      Employee: <code>employee</code> / <code>employee123</code>
+      <hr>
+      <b>Admin</b>: Full access.<br>
+      <b>Manager/Employee</b>: View-only.
+    </div>
+  </div>
 </section>
 
-<!-- APP SECTION -->
-<section id="appSection" class="hidden">
+<section id="appSection" class="app-section hidden">
   <main class="container">
     <header>
       <h1>Employee Management System</h1>
@@ -42,28 +42,22 @@
       <h2>Add / Edit Employee</h2>
       <form id="employeeForm" autocomplete="off" novalidate>
         <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" required minlength="3" placeholder="Enter full name" />
-
+        <input type="text" id="name" required minlength="3" placeholder="Enter full name" />
         <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" required placeholder="Enter email" />
-
+        <input type="email" id="email" required placeholder="Enter email" />
         <label for="position">Position</label>
-        <input type="text" id="position" name="position" required minlength="2" placeholder="Enter position" />
-
+        <input type="text" id="position" required minlength="2" placeholder="Enter position" />
         <label for="role">Role</label>
-        <select id="role" name="role" required>
+        <select id="role" required>
           <option value="">Select role</option>
           <option>Admin</option>
           <option>Manager</option>
           <option>Employee</option>
         </select>
-
         <label for="department">Department</label>
-        <input type="text" id="department" name="department" required placeholder="Enter department" />
-
+        <input type="text" id="department" required placeholder="Enter department" />
         <label for="salary">Salary ($)</label>
-        <input type="number" id="salary" name="salary" required min="0" step="0.01" placeholder="Enter salary" />
-
+        <input type="number" id="salary" required min="0" step="0.01" placeholder="Enter salary" />
         <button type="submit" class="btn-submit">Add Employee</button>
       </form>
     </section>
@@ -71,7 +65,7 @@
     <section class="table-section">
       <h2>Employee List</h2>
       <div class="table-responsive">
-        <table id="employeeTable" aria-description="Employee records with edit and delete options">
+        <table id="employeeTable">
           <thead>
             <tr>
               <th>Full Name</th>
@@ -84,7 +78,7 @@
             </tr>
           </thead>
           <tbody>
-            <!-- Employee rows dynamically added here -->
+            <!-- Employee rows dynamically added -->
           </tbody>
         </table>
       </div>
