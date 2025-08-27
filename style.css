@@ -1,7 +1,5 @@
-/* Reset */
-*,
-*::before,
-*::after {
+/* RESET */
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -15,8 +13,47 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.hidden {
+  display: none;
+}
+
+.centered-section {
+  max-width: 400px;
+  margin: 80px auto;
+  background: white;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.error-message {
+  color: #dc2626;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  min-height: 1.25rem;
+}
+
+.info-message {
+  font-size: 0.95rem;
+  color: #1d4ed8;
+  margin-top: 15px;
+  padding: 12px 15px;
+  background-color: #e0f2fe;
+  border-radius: 8px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.info-message code {
+  background-color: #bfdbfe;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
 .container {
-  max-width: 720px;
+  max-width: 900px;
   margin: 40px auto;
   background: white;
   padding: 30px 40px;
@@ -24,18 +61,34 @@ body {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
 header h1 {
-  text-align: center;
   color: #1e3a8a;
-  margin-bottom: 0.25em;
+  margin: 0;
   font-weight: 700;
 }
 
-header p {
-  text-align: center;
-  color: #586069;
-  margin-bottom: 2em;
-  font-weight: 400;
+.btn-logout {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-logout:hover,
+.btn-logout:focus {
+  background: #b91c1c;
+  outline: none;
 }
 
 form {
@@ -47,9 +100,10 @@ form {
 form label {
   font-weight: 600;
   color: #1f2937;
+  text-align: left;
 }
 
-form input {
+form input, form select {
   padding: 12px 15px;
   font-size: 1rem;
   border: 1.8px solid #cbd5e1;
@@ -58,7 +112,7 @@ form input {
   width: 100%;
 }
 
-form input:focus {
+form input:focus, form select:focus {
   outline: none;
   border-color: #2563eb;
   box-shadow: 0 0 6px #93c5fd;
@@ -82,16 +136,7 @@ form input:focus {
   background-color: #1d4ed8;
 }
 
-/* Remove spinner arrows for number input */
-input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-input[type=number] {
-  -moz-appearance: textfield;
-}
-
+/* Table styles */
 .table-section h2 {
   margin-bottom: 20px;
   color: #1e40af;
@@ -103,7 +148,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   font-size: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -127,8 +172,7 @@ tbody tr:hover {
   background-color: #e0e7ff;
 }
 
-/* Right align salary column */
-th:nth-child(4), td:nth-child(4) {
+th:nth-child(6), td:nth-child(6) {
   text-align: right;
 }
 
@@ -137,15 +181,25 @@ th:nth-child(4), td:nth-child(4) {
   color: white;
   border: none;
   border-radius: 6px;
-  padding: 8px 14px;
+  padding: 6px 14px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.3s ease;
   user-select: none;
+  margin-right: 5px;
 }
 
 .action-btn:hover,
 .action-btn:focus {
   background-color: #b91c1c;
   outline: none;
+}
+
+.action-btn.edit-btn {
+  background-color: #2563eb;
+}
+
+.action-btn.edit-btn:hover,
+.action-btn.edit-btn:focus {
+  background-color: #1d4ed8;
 }
