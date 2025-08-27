@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const employeeForm = document.getElementById('employeeForm');
   const employeeTableBody = document.querySelector('#employeeTable tbody');
 
-  // Hardcoded login credentials (for demo)
+  // Demo credentials
   const USERS = {
     admin: { password: 'admin123', role: 'Admin' },
     manager: { password: 'manager123', role: 'Manager' },
@@ -20,9 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentUser = null;
   let employees = JSON.parse(localStorage.getItem('employees')) || [];
-  let editIndex = null; // Index for editing employee
+  let editIndex = null;
 
-  // Show/hide sections based on login state
   function updateUIByRole() {
     if (!currentUser) {
       loginSection.classList.remove('hidden');
@@ -30,21 +29,17 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       loginSection.classList.add('hidden');
       appSection.classList.remove('hidden');
-      // Only Admin can add/edit/delete employees
-      const isAdmin = currentUser.role === 'Admin';
-      employeeForm.style.display = isAdmin ? 'grid' : 'none';
-
       clearForm();
       renderEmployees();
+      // Only Admin can add/edit/delete
+      employeeForm.style.display = (currentUser.role === 'Admin') ? 'grid' : 'none';
     }
   }
 
-  // Login form submission
   loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const username = loginForm.username.value.trim();
     const password = loginForm.password.value.trim();
-
     if (USERS[username] && USERS[username].password === password) {
       currentUser = { username, role: USERS[username].role };
       loginError.textContent = '';
@@ -55,105 +50,80 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Logout
   logoutBtn.addEventListener('click', () => {
     currentUser = null;
     updateUIByRole();
   });
 
-  // Render employee list
   function renderEmployees() {
     employeeTableBody.innerHTML = '';
-
     if (employees.length === 0) {
-      const tr = document.createElement('tr');
-      const td = document.createElement('td');
-      td.colSpan = 7;
-      td.textContent = 'No employees found.';
-      td.style.textAlign = 'center';
-      tr.appendChild(td);
-      employeeTableBody.appendChild(tr);
-      return;
-    }
-
-    employees.forEach((emp, idx) => {
-      const tr = document.createElement('tr');
-
-      const formattedSalary = Number(emp.salary).toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
+      employeeTableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No employees found.</td></tr>';
+    } else {
+      employees.forEach((emp, idx) => {
+        const formattedSalary = Number(emp.salary).toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+        let actions = '';
+        if (currentUser.role === 'Admin') {
+          actions = `
+            <button class="action-btn edit-btn" data-index="${idx}">Edit</button>
+            <button class="action-btn delete-btn" data-index="${idx}">Delete</button>
+          `;
+        }
+        employeeTableBody.innerHTML += `
+          <tr>
+            <td>${emp.name}</td>
+            <td>${emp.email}</td>
+            <td>${emp.position}</td>
+            <td>${emp.role}</td>
+            <td>${emp.department}</td>
+            <td style="text-align:right;">$${formattedSalary}</td>
+            <td>${actions}</td>
+          </tr>
+        `;
       });
-
-      tr.innerHTML = `
-        <td>${emp.name}</td>
-        <td>${emp.email}</td>
-        <td>${emp.position}</td>
-        <td>${emp.role}</td>
-        <td>${emp.department}</td>
-        <td style="text-align:right;">$${formattedSalary}</td>
-        <td>
-          ${
-            currentUser.role === 'Admin'
-              ? `<button class="action-btn edit-btn" data-index="${idx}">Edit</button>
-                 <button class="action-btn" data-index="${idx}">Delete</button>`
-              : ''
-          }
-        </td>
-      `;
-
-      employeeTableBody.appendChild(tr);
-    });
+    }
   }
 
-  // Save employees to localStorage
   function saveEmployees() {
     localStorage.setItem('employees', JSON.stringify(employees));
   }
 
-  // Clear form and reset editIndex
   function clearForm() {
     employeeForm.reset();
     editIndex = null;
     employeeForm.querySelector('button[type=submit]').textContent = 'Add Employee';
   }
 
-  // Add or update employee form submission
   employeeForm.addEventListener('submit', (e) => {
     e.preventDefault();
-
     const name = employeeForm.name.value.trim();
     const email = employeeForm.email.value.trim();
     const position = employeeForm.position.value.trim();
     const role = employeeForm.role.value;
     const department = employeeForm.department.value.trim();
     const salary = employeeForm.salary.value.trim();
-
     if (!name || !email || !position || !role || !department || !salary || Number(salary) < 0) {
       alert('Please fill all fields correctly.');
       return;
     }
-
-    if (editIndex === null) {
-      // Add new employee
+    if (editIndex == null) {
       employees.push({ name, email, position, role, department, salary });
     } else {
-      // Update employee
       employees[editIndex] = { name, email, position, role, department, salary };
     }
-
     saveEmployees();
     clearForm();
     renderEmployees();
   });
 
-  // Handle Edit/Delete clicks via delegation
   employeeTableBody.addEventListener('click', (e) => {
-    const target = e.target;
-    if (!target.classList.contains('action-btn')) return;
-
-    const idx = Number(target.getAttribute('data-index'));
-    if (target.classList.contains('edit-btn')) {
-      // Populate form with employee data for editing
+    const btn = e.target;
+    if (!btn.classList.contains('action-btn')) return;
+    const idx = Number(btn.getAttribute('data-index'));
+    if (btn.classList.contains('edit-btn')) {
       const emp = employees[idx];
       employeeForm.name.value = emp.name;
       employeeForm.email.value = emp.email;
@@ -161,11 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
       employeeForm.role.value = emp.role;
       employeeForm.department.value = emp.department;
       employeeForm.salary.value = emp.salary;
-
       editIndex = idx;
       employeeForm.querySelector('button[type=submit]').textContent = 'Update Employee';
-    } else {
-      // Delete employee
+    } else if (btn.classList.contains('delete-btn')) {
       if (confirm('Are you sure you want to delete this employee?')) {
         employees.splice(idx, 1);
         saveEmployees();
@@ -175,6 +143,5 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Initialize UI on page load
   updateUIByRole();
 });
