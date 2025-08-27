@@ -10,20 +10,23 @@
   <main class="container">
     <header>
       <h1>Employee Management System</h1>
-      <p>Effortlessly manage your employee records with ease.</p>
+      <p>Manage your employee records efficiently and easily.</p>
     </header>
 
     <section class="form-section">
       <h2>Add New Employee</h2>
       <form id="employeeForm" autocomplete="off" novalidate>
         <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" placeholder="Enter full name" required minlength="3" />
+        <input type="text" id="name" name="name" required minlength="3" placeholder="Enter full name" />
 
         <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" placeholder="Enter email" required />
+        <input type="email" id="email" name="email" required placeholder="Enter email" />
 
         <label for="position">Position</label>
-        <input type="text" id="position" name="position" placeholder="Enter position" required minlength="2" />
+        <input type="text" id="position" name="position" required minlength="2" placeholder="Enter position" />
+
+        <label for="salary">Salary ($)</label>
+        <input type="number" id="salary" name="salary" required min="0" step="0.01" placeholder="Enter salary" />
 
         <button type="submit" class="btn-submit">Add Employee</button>
       </form>
@@ -31,23 +34,23 @@
 
     <section class="table-section">
       <h2>Employee List</h2>
-      <table id="employeeTable" aria-describedby="employeeListDescription">
-        <caption id="employeeListDescription" class="visually-hidden">List of employees with options to delete</caption>
+      <table id="employeeTable" aria-description="Employee records with delete option">
         <thead>
           <tr>
-            <th scope="col">Full Name</th>
-            <th scope="col">Email</th>
-            <th scope="col">Position</th>
-            <th scope="col">Actions</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Position</th>
+            <th>Salary ($)</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          <!-- Employee rows dynamically generated here -->
+          <!-- Employee rows dynamically added here -->
         </tbody>
       </table>
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <script src="corescript.js"></script>
 </body>
 </html>

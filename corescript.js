@@ -4,69 +4,74 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('employeeForm');
   const tbody = document.querySelector('#employeeTable tbody');
 
-  // Load stored employees or empty array
+  // Initialize employees from localStorage or empty array
   let employees = JSON.parse(localStorage.getItem('employees')) || [];
 
-  // Render employee table rows
-  function render() {
+  // Render employee rows
+  function renderEmployees() {
     tbody.innerHTML = '';
-    employees.forEach((emp, idx) => {
-      const row = document.createElement('tr');
+    employees.forEach((employee, index) => {
+      const tr = document.createElement('tr');
 
-      row.innerHTML = `
-        <td>${emp.name}</td>
-        <td>${emp.email}</td>
-        <td>${emp.position}</td>
+      // Format salary with two decimals and commas
+      const formattedSalary = Number(employee.salary).toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+
+      tr.innerHTML = `
+        <td>${employee.name}</td>
+        <td>${employee.email}</td>
+        <td>${employee.position}</td>
+        <td style="text-align: right;">$${formattedSalary}</td>
         <td>
-          <button class="action-btn" aria-label="Delete ${emp.name}" data-index="${idx}">Delete</button>
+          <button class="action-btn" aria-label="Delete ${employee.name}" data-index="${index}">Delete</button>
         </td>
       `;
 
-      tbody.appendChild(row);
+      tbody.appendChild(tr);
     });
   }
 
-  // Save employees to local storage
-  function save() {
+  // Save employees array to localStorage
+  function saveEmployees() {
     localStorage.setItem('employees', JSON.stringify(employees));
   }
 
-  // Form submit handler
-  form.addEventListener('submit', e => {
-    e.preventDefault();
+  // Handle form submission - add employee
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
 
     const name = form.name.value.trim();
     const email = form.email.value.trim();
     const position = form.position.value.trim();
+    const salary = form.salary.value.trim();
 
-    if (!name || !email || !position) {
-      alert('Please fill out all fields.');
+    if (!name || !email || !position || !salary || Number(salary) < 0) {
+      alert('Please complete all fields with valid information.');
       return;
     }
 
-    // Add new employee and update UI
-    employees.push({ name, email, position });
-    save();
-    render();
+    employees.push({ name, email, position, salary });
+    saveEmployees();
+    renderEmployees();
 
-    // Reset form
     form.reset();
     form.name.focus();
   });
 
   // Delegate delete button clicks
-  tbody.addEventListener('click', e => {
-    if (e.target.classList.contains('action-btn')) {
-      const index = e.target.getAttribute('data-index');
-
-      if (index !== null) {
-        employees.splice(index, 1);
-        save();
-        render();
+  tbody.addEventListener('click', (event) => {
+    if (event.target.classList.contains('action-btn')) {
+      const idx = event.target.getAttribute('data-index');
+      if (idx !== null) {
+        employees.splice(idx, 1);
+        saveEmployees();
+        renderEmployees();
       }
     }
   });
 
-  // Initial render on page load
-  render();
+  // Initial render
+  renderEmployees();
 });

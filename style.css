@@ -1,4 +1,4 @@
-/* Reset and base styles */
+/* Reset */
 *,
 *::before,
 *::after {
@@ -8,9 +8,9 @@
 body {
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #f7f9fc;
+  background-color: #f7f9fc;
   color: #333;
-  line-height: 1.6;
+  padding: 20px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -18,33 +18,30 @@ body {
 .container {
   max-width: 720px;
   margin: 40px auto;
-  background: #fff;
+  background: white;
   padding: 30px 40px;
   border-radius: 10px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
 header h1 {
-  margin-bottom: 5px;
-  font-weight: 700;
+  text-align: center;
   color: #1e3a8a;
+  margin-bottom: 0.25em;
+  font-weight: 700;
 }
 
 header p {
-  font-size: 1rem;
-  font-weight: 400;
-  color: #555;
-  margin-bottom: 30px;
   text-align: center;
-}
-
-.form-section {
-  margin-bottom: 40px;
+  color: #586069;
+  margin-bottom: 2em;
+  font-weight: 400;
 }
 
 form {
   display: grid;
-  gap: 20px;
+  gap: 15px;
+  margin-bottom: 40px;
 }
 
 form label {
@@ -58,6 +55,7 @@ form input {
   border: 1.8px solid #cbd5e1;
   border-radius: 8px;
   transition: border-color 0.3s ease;
+  width: 100%;
 }
 
 form input:focus {
@@ -70,12 +68,13 @@ form input:focus {
   background-color: #2563eb;
   color: white;
   font-weight: 700;
-  padding: 14px 0;
+  padding: 14px 20px;
   border: none;
   border-radius: 8px;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  width: 100%;
 }
 
 .btn-submit:hover,
@@ -83,8 +82,18 @@ form input:focus {
   background-color: #1d4ed8;
 }
 
+/* Remove spinner arrows for number input */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
 .table-section h2 {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
   color: #1e40af;
   font-weight: 700;
   text-align: center;
@@ -95,6 +104,8 @@ table {
   border-collapse: collapse;
   font-size: 1rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 thead tr {
@@ -102,8 +113,7 @@ thead tr {
   color: white;
 }
 
-th,
-td {
+th, td {
   padding: 14px 18px;
   text-align: left;
   border-bottom: 1px solid #e5e7eb;
@@ -117,6 +127,11 @@ tbody tr:hover {
   background-color: #e0e7ff;
 }
 
+/* Right align salary column */
+th:nth-child(4), td:nth-child(4) {
+  text-align: right;
+}
+
 .action-btn {
   background-color: #ef4444;
   color: white;
@@ -126,21 +141,11 @@ tbody tr:hover {
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  user-select: none;
 }
 
-.action-btn:hover {
+.action-btn:hover,
+.action-btn:focus {
   background-color: #b91c1c;
-}
-
-/* Visually hidden utility class for accessibility */
-.visually-hidden {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
+  outline: none;
 }
